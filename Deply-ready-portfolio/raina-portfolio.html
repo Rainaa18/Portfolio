@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raina Bidlan – UI/UX Designer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Lexend:wght@700;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* --- DESKTOP / BASE CSS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            background: white;
+            border-radius: 60px;
+        }
+
+        .loader-text-wrap {
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .loader-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #000;
+            transform: translateY(100%);
+            opacity: 0;
+            font-family: 'Lexend', sans-serif;
+            z-index: 10;
+        }
+
+        .loader-role {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 0.5rem;
+            font-weight: 500;
+            transform: translateY(100%);
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .hero-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            clip-path: inset(45% 35% 45% 35% round 100px);
+            border-radius: 100px;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            padding: 2.5rem 3rem;
+            overflow: hidden;
+        }
+
+        .bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        /* Fallback gradient background since no actual video */
+        .bg-fallback {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 30%, #0f3460 60%, #533483 100%);
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: -1;
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+            z-index: 10;
+            position: relative;
+        }
+
+        header.header {
+            position: relative;
+        }
+
+        header.header h1 {
+            font-family: 'Lexend', sans-serif;
+            font-size: 13vw;
+            color: #F9F8F8;
+            text-align: left;
+            margin-top: -1rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            line-height: 0.8;
+            letter-spacing: -0.04em;
+            transform: translateY(50px);
+            opacity: 0;
+        }
+
+        .glitch-window {
+            position: absolute;
+            top: 0;
+            left: -2px;
+            width: 100%;
+            height: 100%;
+            color: #F9F8F8;
+            text-shadow: 2px 0 #222, -1px 0 yellow, -2px 0 green;
+            overflow: hidden;
+            animation: crt-me 2500ms infinite linear alternate-reverse;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .glitch-window h1 {
+            font-family: 'Lexend', sans-serif;
+            margin-top: -1rem;
+            font-size: 13vw;
+            line-height: 0.8;
+            letter-spacing: -0.04em;
+        }
+
+        @keyframes crt-me {
+            0% {
+                clip: rect(31px, 9999px, 94px, 0);
+            }
+
+            100% {
+                clip: rect(82px, 9999px, 64px, 0);
+            }
+        }
+
+        .resume-btn {
+            background: rgb(255, 255, 255);
+            backdrop-filter: blur(5px);
+            color: rgb(0, 0, 0);
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .resume-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+        }
+
+        .bottom-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: end;
+            color: white;
+            z-index: 10;
+        }
+
+        .hero-desc {
+            max-width: 350px;
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .hero-subtext {
+            text-align: right;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            font-weight: 500;
+            opacity: 0.9;
+            justify-self: end;
+            max-width: 300px;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        /* DOCK */
+        .dock-wrapper {
+            display: flex;
+            justify-content: center;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .dock {
+            width: 420px;
+            height: 140px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+            border-left: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+        }
+
+        .card-stack {
+            position: relative;
+            width: 260px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .card {
+            position: absolute;
+            height: 116px;
+            width: 116px;
+            border-radius: 20px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease;
+            cursor: pointer;
+            transform-origin: center bottom;
+        }
+
+        .card-1 {
+            width: 100px;
+            left: 12px;
+            z-index: 1;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-1:hover {
+            transform: translateX(-15px) rotate(-6deg);
+            z-index: 4;
+        }
+
+        .card-2 {
+            width: 100px;
+            left: 65px;
+            z-index: 2;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-2:hover {
+            transform: translateY(-8px) rotate(-3deg) scale(1.02);
+            z-index: 5;
+        }
+
+        .card-3 {
+            background: url('ChatGPT%20Image%20Apr%203,%202026,%2012_59_46%20PM.png') center / cover no-repeat;
+            width: 116px;
+            height: 116px;
+            left: 110px;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-3:hover {
+            transform: translateX(5px) rotate(3deg) scale(1.02);
+        }
+
+        .action-area {
+            width: 116px;
+            height: 116px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 1px 1px 4px rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .add-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: #fcfcfc;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), inset 0 -2px 5px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .add-btn:active {
+            transform: scale(0.95);
+        }
+
+        .dock-svg {
+            stroke: #444;
+            stroke-width: 2;
+            stroke-linecap: round;
+        }
+
+        /* DRAWER */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .bottom-drawer {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+            width: auto;
+            height: 92vh;
+            background: #F3F4F6;
+            border-radius: 40px;
+            z-index: 100;
+            transform: translateY(120%);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .drawer-header {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            position: relative;
+            background: #F3F4F6;
+        }
+
+        .drawer-handle {
+            width: 60px;
+            height: 6px;
+            background: #ccc;
+            border-radius: 10px;
+        }
+
+        .drawer-content {
+            flex: 1;
+            padding: 0;
+            overflow-y: auto;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .close-drawer {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e6e6e6;
+            color: #333;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            z-index: 101;
+        }
+
+        .close-drawer:hover {
+            background: #d4d4d4;
+            transform: rotate(90deg);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Tool badge pill */
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f0f0f0;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        /* -------------------------------------
+           MOBILE RESPONSIVENESS (<768px)
+           ------------------------------------- */
+        @media (max-width: 768px) {
+
+            .hero-container {
+                padding: 1.5rem !important;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding-bottom: 2rem !important;
+            }
+
+            .top-row {
+                justify-content: center;
+                padding-top: 2rem;
+            }
+
+            header.header h1,
+            .glitch-window h1 {
+                font-size: 29vw;
+                width: 100%;
+                text-align: center;
+                line-height: 0.9;
+                margin-top: 0;
+            }
+
+            .resume-btn,
+            .hero-subtext {
+                display: none !important;
+            }
+
+            .bottom-row {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-end;
+                width: 100%;
+                flex: 1;
+            }
+
+            .hero-desc {
+                order: 1;
+                text-align: center;
+                font-size: 1.25rem;
+                line-height: 1.3;
+                width: 100%;
+                padding: 0 1rem;
+                margin: 0 auto 1.5rem auto;
+                transform: translateY(20px);
+            }
+
+            .dock-wrapper {
+                order: 2;
+                width: 100%;
+                height: auto;
+                transform: none !important;
+                opacity: 0;
+            }
+
+            /* FIXED DOCK STYLES */
+            .dock {
+                width: 100%;
+                max-width: 380px;
+                height: 145px;
+                margin: 0 auto;
+                padding: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px;
+            }
+
+            .card-stack {
+                flex: 1;
+                height: 100%;
+                width: auto;
+            }
+
+            .card {
+                height: 118px;
+                width: 110px;
+                bottom: 0;
+            }
+
+            .card-1 {
+                left: 0;
+            }
+
+            .card-2 {
+                left: 16px;
+            }
+
+            .card-3 {
+                left: 48px;
+                width: 110px;
+                height: 118px;
+            }
+
+            .action-area {
+                width: 112px;
+                height: 126px;
+                flex-shrink: 0;
+                border-radius: 30px;
+            }
+
+            .add-btn {
+                width: 60px;
+                height: 60px;
+            }
+
+            .bottom-drawer {
+                bottom: 0;
+                left: 0;
+                right: 0;
+                border-radius: 24px 24px 0 0;
+                height: 90vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOADER -->
+    <div class="loader">
+        <div class="loader-text-wrap">
+            <div class="loader-name">Raina Bidlan</div>
+            <div class="loader-role">UI/UX Designer</div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero-container">
+
+        <video class="bg-video" autoplay loop muted playsinline>
+            <source src="WhatsApp%20Video%202026-04-04%20at%206.04.12%20PM.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero-overlay"></div>
+
+        <div class="top-row">
+            <header class="header">
+                <h1>RAINA</h1>
+            </header>
+            <a href="Creative%20Designer%20-%20Raina.pdf" download="Creative Designer - Raina.pdf"
+                class="resume-btn">Resume</a>
+        </div>
+
+        <div></div>
+
+        <div class="bottom-row">
+            <div class="hero-desc">Product-focused UI/UX Designer crafting clean, user-centric digital experiences.
+            </div>
+
+            <div class="dock-wrapper">
+                <div class="dock">
+                    <div class="card-stack">
+                        <div class="card card-1" onclick="window.open('http://15.206.68.199:5803/', '_blank')">
+                            <img src="image%2010.png" alt="Total Golf Construction Logo"
+                                class="w-[85%] h-auto object-contain pointer-events-none">
+                        </div>
+                        <div class="card card-2" onclick="window.open('http://65.2.189.210:5623/', '_blank')">
+                            <img src="logo%20(1).png" alt="Elliotts Shah Logo"
+                                class="w-[85%] h-auto object-contain pointer-events-none">
+                        </div>
+                        <div class="card card-3"></div>
+                    </div>
+
+                    <div class="action-area">
+                        <button class="add-btn" id="openDrawer">
+                            <svg class="dock-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#666"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <polyline points="19 12 12 19 5 12"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-subtext">Designing scalable digital products with a strong focus on user experience and
+                business impact.</div>
+        </div>
+    </div>
+
+    <!-- DRAWER OVERLAY -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- BOTTOM DRAWER -->
+    <div class="bottom-drawer" id="bottomDrawer">
+        <div class="drawer-header" id="drawerHeader">
+            <div class="drawer-handle"></div>
+        </div>
+
+        <button class="close-drawer" id="closeDrawer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <div class="drawer-content">
+            <div class="max-w-7xl mx-auto space-y-12 p-6 md:p-12 pb-20">
+
+                <!-- ABOUT SECTION -->
+                <section>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-6">little bit about the <span
+                            class="text-blue-600">Creator</span></h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                        <!-- Identity Card -->
+                        <div
+                            class="bg-white rounded-3xl p-6 flex flex-col justify-between h-64 shadow-sm hover:shadow-md transition">
+                            <div>
+                                <h1 class="text-2xl font-bold">Raina<br>Bidlan</h1>
+                                <p class="text-gray-500 font-medium">UI/UX Designer</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
+                                <span class="text-sm font-medium text-gray-600">Open to Opportunities</span>
+                            </div>
+                        </div>
+
+                        <!-- Photo Card -->
+                        <div class="bg-rose-100 rounded-3xl overflow-hidden h-64 shadow-sm relative group">
+                            <img src="ChatGPT%20Image%20Apr%203,%202026,%2012_59_46%20PM.png" alt="Raina Bidlan"
+                                class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- Experience Card -->
+                        <div class="bg-white rounded-3xl p-6 flex flex-col justify-between h-64 shadow-sm">
+                            <div class="flex gap-2 justify-end flex-wrap">
+                                <span class="bg-gray-100 text-xs font-bold px-3 py-1 rounded-full">UI/UX</span>
+                                <span class="bg-gray-100 text-xs font-bold px-3 py-1 rounded-full">SaaS</span>
+                                <span class="bg-gray-100 text-xs font-bold px-3 py-1 rounded-full">AI Products</span>
+                            </div>
+                            <div>
+                                <h3 class="text-4xl font-bold mb-1">1.8</h3>
+                                <p class="text-gray-500 text-sm">Years of Experience</p>
+                            </div>
+                            <div>
+                                <div class="flex gap-3 items-center mt-4 flex-wrap">
+                                    <img src="arramton.png" alt="Arramton"
+                                        class="w-8 h-8 object-cover rounded-md opacity-70">
+                                    <img src="Appventurez.png" alt="Appventurez"
+                                        class="w-8 h-8 object-cover rounded-md opacity-70">
+
+                                </div>
+                                <p class="text-xs text-gray-400 mt-2 font-medium">UI/UX Design, SaaS, AI-driven products
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Extra Experience Card -->
+                        <div class="bg-white rounded-3xl p-6 flex flex-col justify-between h-64 shadow-sm">
+                            <div class="flex justify-end">
+                                <span class="bg-gray-100 text-xs font-bold px-3 py-1 rounded-full">More
+                                    Experience</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Freelance + Client Projects</h3>
+                                <p class="text-gray-500 text-sm">4+ Months</p>
+                            </div>
+                            <div>
+                                <div class="flex gap-3 items-center mt-4">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tools Section -->
+                    <div class="mt-6 bg-white rounded-3xl p-6 shadow-sm">
+                        <p class="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-4">Tools & Stack</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tool-badge">Figma</span>
+                            <span class="tool-badge">Adobe Photoshop</span>
+                            <span class="tool-badge">Adobe XD</span>
+                            <span class="tool-badge">Adobe Illustrator</span>
+                            <span class="tool-badge">Miro</span>
+                            <span class="tool-badge">Google AI Studio</span>
+                            <span class="tool-badge">Claude AI</span>
+                            <span class="tool-badge">Notion</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FEATURED PROJECTS GRID -->
+                <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <!-- Project 1: Amouraa -->
+                    <div class="bg-[#2d0036] rounded-3xl h-[400px] md:h-[500px] shadow-sm hover:shadow-lg transition overflow-hidden relative group cursor-pointer"
+                        onclick="window.open('https://amouraa.app/', '_blank')">
+                        <img src="https://via.placeholder.com/800x600/9b1d6a/ffffff?text=Amouraa+–+LGBTQ%2B+Dating+App"
+                            alt="Amouraa Project"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-[#4B006E] flex flex-col justify-end p-6">
+                            <img src="Amouraa%20logo%20white.png" alt="Amouraa Logo"
+                                class="absolute top-6 left-6 h-8 w-auto z-10">
+
+                            <img src="screencapture-amouraa-app-2026-04-04-19_25_17.png" alt="Amouraa Preview"
+                                class="absolute -bottom-16 -right-16 w-[85%] md:w-[70%] lg:w-[60%] transform -rotate-12 rounded-xl shadow-2xl z-0 pointer-events-none opacity-90 border-4 border-[#3a0055]">
+
+                            <div class="relative z-10 w-full md:w-3/4">
+                                <span
+                                    class="text-xs font-bold text-pink-300 bg-pink-900/50 px-3 py-1 rounded-full inline-block mb-2 w-fit">Mobile
+                                    App</span>
+                                <h3 class="text-white text-2xl font-bold">Amouraa</h3>
+                                <p class="text-white/70 text-sm">LGBTQ+ Dating App · Branding, Logo, Design System, Full
+                                    Mobile UI</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: ONAP – Arramton Infotech -->
+                    <div class="bg-[#001f4d] rounded-3xl h-[400px] md:h-[500px] shadow-sm hover:shadow-lg transition overflow-hidden relative group cursor-pointer"
+                        onclick="window.open('https://onap.co.in/', '_blank')">
+                        <img src="https://via.placeholder.com/800x600/0d3b80/ffffff?text=ONAP+–+Arramton+Infotech"
+                            alt="ONAP Project"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 flex flex-col justify-end p-6"
+                            style="background: #34993e url('Group%2096032%201.png') center / cover no-repeat;">
+                            <div class="absolute top-6 left-6 text-white font-bold text-2xl tracking-wide z-12">Onap
+                            </div>
+
+                            <img src="screencapture-onap-co-in-2026-04-04-16_35_31.png" alt="ONAP Preview"
+                                class="absolute -bottom-16 -right-16 w-[85%] md:w-[70%] lg:w-[60%] transform -rotate-12 rounded-xl shadow-2xl z-0 pointer-events-none opacity-90 border-4 border-[#2b8633]">
+
+                            <div class="relative z-10 w-full md:w-3/4">
+                                <span
+                                    class="text-xs font-bold text-blue-300 bg-blue-900/50 px-3 py-1 rounded-full inline-block mb-2 w-fit">SaaS
+                                    product</span>
+                                <h3 class="text-white text-2xl font-bold">ONAP – Arramton Infotech</h3>
+                                <p class="text-white/70 text-sm">OnAp is a SaaS platform that helps restaurants launch
+                                    their own branded ordering platforms.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Helpy - Job Marketplace -->
+                    <div class="bg-[#0f2027] rounded-3xl h-[400px] md:h-[500px] shadow-sm hover:shadow-lg transition overflow-hidden relative group cursor-pointer"
+                        onclick="window.open('https://helpyconnect.com/', '_blank')">
+                        <img src="https://via.placeholder.com/800x600/1a4a5a/ffffff?text=More+Coming+Soon"
+                            alt="Coming Soon"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-white flex flex-col justify-end p-6">
+                            <img src="image%2013.png" alt="Helpy Logo" class="absolute top-6 left-6 h-8 w-auto z-10">
+
+                            <img src="screencapture-helpyconnect-2026-04-04-21_25_40.png" alt="Helpy Preview"
+                                class="absolute -bottom-16 -right-16 w-[85%] md:w-[70%] lg:w-[60%] transform -rotate-12 rounded-xl shadow-[0_10px_35px_rgba(0,0,0,0.2)] z-0 pointer-events-none border-4 border-gray-100">
+
+                            <div class="relative z-10 w-full md:w-3/4">
+                                <span
+                                    class="text-xs font-bold text-teal-800 bg-teal-100 px-3 py-1 rounded-full inline-block mb-2 w-fit border border-teal-200">Mobile
+                                    App</span>
+                                <h3 class="text-gray-900 text-2xl font-bold">Helpy - Job Marketplace</h3>
+                                <p class="text-gray-600 text-sm">A community platform for small jobs and local tasks
+                                    where
+                                    users can offer services, post requirements, chat in-app, and complete work
+                                    seamlessly.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Audit App -->
+                    <div class="bg-[#1a1a2e] rounded-3xl h-[400px] md:h-[500px] shadow-sm hover:shadow-lg transition overflow-hidden relative group cursor-pointer"
+                        onclick="window.open('http://65.2.189.210:5614/', '_blank')">
+                        <img src="keith%201.png" alt="Property Audit App"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-white flex flex-col justify-end p-6">
+                            <img src="keith.svg" alt="Property Audit Logo"
+                                class="absolute top-6 left-6 h-8 w-auto z-10">
+
+                            <img src="screencapture-65-2-189-210-5614-2026-04-04-21_17_23.png"
+                                alt="Property Audit Preview"
+                                class="absolute -bottom-16 -right-16 w-[85%] md:w-[70%] lg:w-[60%] transform -rotate-12 rounded-xl shadow-[0_10px_35px_rgba(0,0,0,0.2)] z-0 pointer-events-none border-4 border-gray-100">
+
+                            <div class="relative z-10 w-full md:w-3/4">
+                                <span
+                                    class="text-xs font-bold text-teal-800 bg-teal-100 px-3 py-1 rounded-full inline-block mb-2 w-fit border border-teal-200">Audit
+                                    App</span>
+                                <h3 class="text-gray-900 text-2xl font-bold">Property Audit App</h3>
+                                <p class="text-gray-600 text-sm">A smart property inspection platform for dynamic
+                                    audits,
+                                    real-time reports, and seamless sharing.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Five Brothers in India eBook Box -->
+                    <div class="bg-[#1a1a2e] rounded-3xl h-[400px] md:h-[500px] shadow-sm hover:shadow-lg transition overflow-hidden relative group cursor-pointer"
+                        onclick="window.open('https://fivebrothersinindia.com/', '_blank')">
+                        <img src="keith%201.png" alt="Property Audit App"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-[#191919] flex flex-col justify-end p-6">
+                            <img src="dark-logo.svg" alt="Five Brothers Logo"
+                                class="absolute top-6 left-6 h-8 w-auto z-10">
+
+                            <img src="screencapture-fivebrothersinindia-2026-04-04-23_27_07.png"
+                                alt="Five Brothers eBook Preview"
+                                class="absolute -bottom-16 -right-16 w-[85%] md:w-[70%] lg:w-[60%] transform -rotate-12 rounded-xl shadow-[0_10px_35px_rgba(0,0,0,0.2)] z-0 pointer-events-none border-4 border-gray-100">
+
+                            <div class="relative z-10 w-full md:w-3/4">
+                                <span
+                                    class="text-xs font-bold text-teal-800 bg-teal-100 px-3 py-1 rounded-full inline-block mb-2 w-fit border border-teal-200">eBook
+                                </span>
+                                <h3 class="text-white text-2xl font-bold">Five Brothers in India eBook</h3>
+                                <p class="text-white/70 text-sm">A scalable eBook platform for creating, managing, and
+                                    publishing digital books with ease.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Unison Consulting Box -->
+                    <div class="bg-[#1a1a2e] rounded-3xl h-[400px] md:h-[500px] shadow-sm hover:shadow-lg transition overflow-hidden relative group cursor-pointer"
+                        onclick="window.open('https://unisongroup.com/', '_blank')">
+                        <img src="keith%201.png" alt="Property Audit App"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-[#2C2C2C] flex flex-col justify-end p-6">
+                            <img src="logo%20(1).svg" alt="Unison Logo" class="absolute top-6 left-6 h-8 w-auto z-10">
+
+                            <img src="screencapture-unisongroup-2026-04-05-00_05_50.png" alt="Unison Group Preview"
+                                class="absolute -bottom-16 -right-16 w-[85%] md:w-[70%] lg:w-[60%] transform -rotate-12 rounded-xl shadow-[0_10px_35px_rgba(0,0,0,0.2)] z-0 pointer-events-none border-4 border-gray-100">
+
+                            <div class="relative z-10 w-full md:w-3/4">
+                                <span
+                                    class="text-xs font-bold text-teal-800 bg-teal-100 px-3 py-1 rounded-full inline-block mb-2 w-fit border border-teal-200">Consulting
+                                    site</span>
+                                <h3 class="text-white text-2xl font-bold">Unison Consulting</h3>
+                                <p class="text-white/70 text-sm">A smart property inspection platform for dynamic
+                                    audits,
+                                    real-time reports, and seamless sharing.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SELECTED PROJECTS CAROUSEL -->
+                <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-3 space-y-6 lg:pt-12">
+                        <h2 class="text-2xl md:text-3xl font-bold text-blue-600 italic">Design Work<br><span
+                                class="text-slate-800 not-italic"> Case Studies</span></h2>
+                        <div
+                            class="space-y-2 text-gray-500 font-medium text-sm md:text-base border-l-2 border-gray-200 pl-4">
+                            <p>| Amouraa LGBTQ Dating and Chat App</p>
+                            <p>| OnAp — A SaaS Platform for Restaurant Ordering Systems</p>
+                            <p>| HMRC Automated Tax Filing App</p>
+                            <p>| Helpy - Job Marketplace</p>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-9 flex items-center gap-4 relative">
+                        <div id="carouselContainer"
+                            class="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth pb-4 w-full">
+
+                            <!-- Carousel Card 1: Amouraa -->
+                            <div class="min-w-[300px] md:min-w-[350px] bg-gray-900 rounded-3xl p-6 text-white relative h-[500px] flex flex-col overflow-hidden group flex-shrink-0 cursor-pointer"
+                                onclick="window.open('https://www.notion.so/Amouraa-LGBTQ-Dating-Chat-App-33969d18195380a0bc9df9c996c74b91?source=copy_link', '_blank')">
+                                <img src="https://via.placeholder.com/800x600/9b1d6a/ffffff?text=Amouraa+–+LGBTQ%2B+Dating+App"
+                                    alt="Amouraa Project"
+                                    class="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-[#4B006E]">
+                                </div>
+                                <img src="screencapture-amouraa-app-2026-04-04-19_25_17.png" alt="Amouraa Preview"
+                                    class="absolute -bottom-16 -right-16 w-[85%] transform -rotate-12 rounded-xl shadow-2xl z-0 pointer-events-none opacity-90 border-4 border-[#3a0055]">
+                                <div class="z-10 relative flex flex-col h-full">
+                                    <div>
+                                        <h3 class="text-2xl font-bold mb-2">Amouraa</h3>
+                                        <p class="text-pink-300 text-sm mb-4">LGBTQ+ Dating App</p>
+                                        <span
+                                            class="bg-white/20 backdrop-blur-md text-white border border-white/20 px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1">Mobile
+                                            App</span>
+                                    </div>
+                                    <div class="mt-auto">
+                                        <p class="text-xs font-medium opacity-80 mb-2">Read Case Study</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Carousel Card 2: ONAP -->
+                            <div class="min-w-[300px] md:min-w-[350px] bg-gray-900 rounded-3xl p-6 text-white relative h-[500px] flex flex-col overflow-hidden group flex-shrink-0 cursor-pointer"
+                                onclick="window.open('https://www.notion.so/OnAp-A-SaaS-Platform-for-Restaurant-Ordering-Systems-33969d181953808ebd30dbf6d33ae0aa?source=copy_link', '_blank')">
+                                <img src="https://via.placeholder.com/700x1000/0d3b80/ffffff?text=ONAP" alt="ONAP"
+                                    class="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-[#34993E]">
+                                </div>
+                                <img src="screencapture-onap-co-in-2026-04-04-16_35_31.png" alt="ONAP Preview"
+                                    class="absolute -bottom-16 -right-16 w-[85%] transform -rotate-12 rounded-xl shadow-2xl z-0 pointer-events-none opacity-90 border-4 border-[#2b8633]">
+                                <div class="z-10 relative flex flex-col h-full">
+                                    <div>
+                                        <h3 class="text-2xl font-bold mb-2">ONAP</h3>
+                                        <p class="text-blue-300 text-sm mb-4">SaaS Product</p>
+                                        <span
+                                            class="bg-white/20 backdrop-blur-md text-white border border-white/20 px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1">Multi-platform
+                                        </span>
+                                    </div>
+                                    <div class="mt-auto">
+                                        <p class="text-xs font-medium opacity-80 mb-2">Read Case Study</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Carousel Card 3: HMRC Automated Tax Filing App -->
+                            <div class="min-w-[300px] md:min-w-[350px] bg-gray-900 rounded-3xl p-6 text-white relative h-[500px] flex flex-col overflow-hidden group flex-shrink-0 cursor-pointer"
+                                onclick="window.open('https://www.notion.so/HMRC-Automated-Tax-Filing-App-33969d18195380519eeaf7ac44d3893b?source=copy_link', '_blank')">
+                                <img src="https://via.placeholder.com/700x1000/1a4a5a/ffffff?text=Freelance+Work"
+                                    alt="Freelance"
+                                    class="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-[#F3561B]">
+                                </div>
+                                <img src="screencapture-65-2-189-210-5623-2026-04-05-16_04_54.png"
+                                    alt="Tax Filing Preview"
+                                    class="absolute -bottom-16 -right-16 w-[85%] transform -rotate-12 rounded-xl shadow-2xl z-0 pointer-events-none opacity-90 border-4 border-[#C14415]">
+                                <div class="z-10 relative flex flex-col h-full">
+                                    <div>
+                                        <h3 class="text-black text-2xl font-bold mb-2">HMRC Automated Tax Filing App</h3>
+                                        <p class="text-black text-sm mb-4">United Kingdom Tax System</p>
+                                        <span
+                                            class="bg-green-500/80 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1">Tax
+                                            App</span>
+                                    </div>
+                                    <div class="mt-auto">
+                                        <p class="text-xs font-medium opacity-80 mb-2">Read Case Study</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Carousel Card 4: Helpy -->
+                            <div class="min-w-[300px] md:min-w-[350px] bg-gray-900 rounded-3xl p-6 text-white relative h-[500px] flex flex-col overflow-hidden group flex-shrink-0 cursor-pointer"
+                                onclick="window.open('https://www.notion.so/Helpy-Job-Marketplace-33969d18195380e3bdb0ca1dbc37e35f?source=copy_link', '_blank')">
+                                <img src="https://via.placeholder.com/700x1000/3a3a6e/ffffff?text=New+Work"
+                                    alt="New Work"
+                                    class="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-[#90CBF7]">
+                                </div>
+                                <img src="screencapture-helpyconnect-2026-04-04-21_25_40.png" alt="Helpy Preview"
+                                    class="absolute -bottom-16 -right-16 w-[85%] transform -rotate-12 rounded-xl shadow-2xl z-0 pointer-events-none opacity-90 border-4 border-[#64A3D0]">
+                                <div class="z-10 relative flex flex-col h-full">
+                                    <div>
+                                        <h3 class="text-black text-2xl font-bold mb-2">HelpyConnect</h3>
+                                        <p class="text-black text-sm mb-4">Job Marketplace</p>
+                                        <span
+                                            class="bg-purple-500/80 backdrop-blur-md text-black-300 px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1">Connect</span>
+                                    </div>
+                                    <div class="mt-auto">
+                                        <p class="text-xs font-medium opacity-80 mb-2">Read Case Study</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <button onclick="scrollCarousel()"
+                            class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-1/2 z-20 w-14 h-14 bg-white text-blue-600 rounded-full flex items-center justify-center hover:bg-gray-50 hover:text-blue-700 transition shadow-xl border border-gray-100">
+                            <i class="fa-solid fa-arrow-right text-xl"></i>
+                        </button>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Glitch effect setup
+        document.addEventListener("DOMContentLoaded", () => {
+            // Glitch setup removed
+        });
+
+        // Carousel scroll
+        function scrollCarousel() {
+            const container = document.getElementById('carouselContainer');
+            const maxScrollLeft = container.scrollWidth - container.clientWidth;
+            if (container.scrollLeft >= maxScrollLeft - 10) {
+                container.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: 374, behavior: 'smooth' });
+            }
+        }
+
+        // GSAP Animations (untouched from original)
+        window.onload = () => {
+            const tl = gsap.timeline();
+            tl.to(".loader-name", { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" })
+                .to(".loader-role", { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, "-=0.6")
+                .to({}, { duration: 0.4 })
+                .to(".hero-container", { clipPath: "inset(1.5% 1.5% 1.5% 1.5% round 30px)", borderRadius: "30px", duration: 1.8, ease: "power4.inOut" })
+                .set(".loader", { display: "none" })
+                .to("header.header h1", { y: 0, opacity: 1, duration: 1.2, ease: "power3.out" }, "-=1.2")
+                .to(".resume-btn", { opacity: 1, duration: 1 }, "-=1.0")
+                .to(".hero-desc", { y: 0, opacity: 1, duration: 1, ease: "power3.out" }, "-=0.9")
+                .to(".dock-wrapper", { y: 0, opacity: 1, duration: 1, ease: "power3.out" }, "-=0.8")
+                .to(".hero-subtext", { y: 0, opacity: 1, duration: 1, ease: "power3.out" }, "-=0.8");
+
+            const openBtn = document.getElementById('openDrawer');
+            const closeBtn = document.getElementById('closeDrawer');
+            const drawer = document.getElementById('bottomDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            const drawerHeader = document.getElementById('drawerHeader');
+
+            openBtn.addEventListener('click', () => {
+                gsap.to(overlay, { opacity: 1, pointerEvents: "all", duration: 0.5 });
+                gsap.to(drawer, { y: 0, duration: 0.8, ease: "power4.out" });
+            });
+
+            const closeDrawerFunc = () => {
+                gsap.to(overlay, { opacity: 0, pointerEvents: "none", duration: 0.5 });
+                gsap.to(drawer, { y: "120%", duration: 0.6, ease: "power3.in" });
+            };
+
+            closeBtn.addEventListener('click', closeDrawerFunc);
+            overlay.addEventListener('click', closeDrawerFunc);
+            drawerHeader.addEventListener('click', closeDrawerFunc);
+        };
+    </script>
+</body>
+
+</html>
